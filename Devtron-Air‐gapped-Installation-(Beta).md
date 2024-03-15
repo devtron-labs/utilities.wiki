@@ -17,7 +17,7 @@ bash clone-images.sh
 ``` 
 Wait for all the images to be pushed to your target registry. 
 
-6. Download and unzip the [devtron air-gapped helm chart](https://drive.google.com/file/d/1VUDdHxvoy2WjFCOqu5Fpa5qlw6I8WrJA/view?usp=sharing) on the bastion from which you are able to access your airgapped cluster.
+6. Download and unzip the [devtron air-gapped helm chart](https://drive.google.com/file/d/1JgAMN8bmrzb_082nZX68qIC9YUIzMdPU/view?usp=sharing) on the bastion from which you are able to access your airgapped cluster.
 ```
 tar -xzvf devtron-operator-0.22.58.tgz
 cd devtron-operator

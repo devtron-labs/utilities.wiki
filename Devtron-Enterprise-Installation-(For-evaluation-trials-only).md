@@ -22,7 +22,7 @@ kubectl create secret docker-registry devtron-image-pull-enterprise\
     --docker-password=$token
 ```
 ### If Air-gapped Cluster 
-If the cluster is air-gapped or if whitelisting is not possible, Refer [this document](https://docs.google.com/document/d/1JaLRniL0U6o54YpT3An2_6EsuuCk2CL9y0Qlira2pWc/edit?usp=sharing) for the air-gapped installations.
+If the cluster is air-gapped or if whitelisting is not possible, Refer [this document](https://github.com/devtron-labs/utilities/wiki/Devtron-Air%E2%80%90gapped-Installation-(Beta)) for the air-gapped installations.
 
 
 ## Running the script to convert Devtron OSS to enterprise version

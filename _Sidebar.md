@@ -1,0 +1,5 @@
+* [Install Devtron](setup/install/README.md)
+  * [Install Devtron with CI/CD](setup/install/install-devtron-with-cicd.md)
+  * [Install Devtron with CI/CD and GitOps (Argo CD)](setup/install/install-devtron-with-cicd-with-gitops.md)
+  * [Install Devtron without Integrations](setup/install/install-devtron.md)
+  * [Install Devtron on Minikube, Microk8s, K3s, Kind, Cloud VMs](setup/install/Install-devtron-on-Minikube-Microk8s-K3s-Kind.md)

@@ -1,4 +1,4 @@
-This document outlines the pre-requisites required to set up Devtron for application management and CI/CD workflows.
+Welcome to Devtron! Before we proceed with setting up Devtron for your application management and CI/CD workflows, let's ensure that all the necessary pre-requisites are in place. Please follow this checklist to ensure a smooth onboarding experience.
 
 ## Infrastructure Requirements
 

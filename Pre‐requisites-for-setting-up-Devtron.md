@@ -43,4 +43,49 @@ Once you have your Devtron stack set up, you'll need to configure Devtron with g
     *  [ ] Be prepared with SSO configurations. Devtron supports Single Sign-On (SSO) integrations for user authentication. Configure Devtron to use an SSO provider like Google, GitHub, LDAP, Microsoft Azure AD etc., to simplify user authentication. Refer [Devtron SSO Configuration documentation](https://docs.devtron.ai/global-configurations/authorization/sso-login) 
 
 
-**Note:** This documentation provides a high-level overview of the required information. Refer to the official Devtron documentation ([https://docs.devtron.ai/](https://docs.devtron.ai/)) for detailed instructions on configuration options and installation steps based on your chosen platform and desired setup.
+Please ensure that all the items in this checklist are completed before proceeding with the Devtron onboarding process. If you have any questions or need assistance, refer to our [official documentation](https://docs.devtron.ai/) or reach out to our support team for help. We're here to ensure a seamless onboarding experience for you and your team!
+
+
+-------
+
+
+Here's an improved version of the documentation for sharing as a pre-requisite checklist with customers before onboarding:
+
+---
+
+## Pre-Requisite Checklist for Devtron Onboarding
+
+Welcome to Devtron! Before we proceed with setting up Devtron for your application management and CI/CD workflows, let's ensure that all the necessary pre-requisites are in place. Please follow this checklist to ensure a smooth onboarding experience.
+
+### Infrastructure Requirements
+
+#### Kubernetes Cluster
+- [ ] Ensure you have a properly configured Kubernetes cluster with sufficient resources (CPU, memory) to handle Devtron and your applications. Devtron recommends using Kubernetes version 1.16 or higher for optimal performance.
+  * **Node Configuration:** Devtron recommends having two node pools/node groups, one for Devtron workloads and another dedicated one for build (CI workloads). Both node pools should be in the same zone to avoid inter-zone cost.
+  * **Storage Class:** Set up a Storage Class based on your preferred storage solution (e.g., local storage, cloud storage).
+
+#### Blob Storage 
+- [ ] Configure blob storage for Devtron's logs and cache data. You can use an S3-compatible bucket or any blob storage solution accessible from your cluster. Alternatively, set up a MINIO-based S3 compatible storage solution within the Devtron stack if no blob storage is available.
+
+### Global Configuration Requirements
+
+#### Devtron Host URL
+- [ ] Ensure access for DNS mapping of `devtron.your-organization.com` to the LoadBalancer IP.
+- [ ] Prepare SSL certificates/Certificate ARNs or install a utility like Kcert for SSL cert management.
+
+#### GitOps
+- [ ] Create a separate (other than your code org/group/workspace/project) GitHub Organization/GitLab Group/Bitbucket Workspace/Azure DevOps Project with restricted access for Devtron's GitOps workflows.
+- [ ] Arrange credentials for the GitOps org/group/workspace/project with access to create repositories/write/read for Devtron.
+
+#### Git Accounts
+- [ ] Prepare credentials for Git accounts to be used by Devtron for accessing your application code. Ensure these credentials have access to all the code repos you wish to build using Devtron.
+
+#### Container/OCI Registry
+- [ ] Prepare credentials for the container registry where your application container images will be stored. Devtron will push container images or Helm charts to this registry after build.
+
+#### SSO Configurations
+- [ ] Prepare SSO configurations. Devtron supports Single Sign-On (SSO) integrations for user authentication. Configure Devtron to use an SSO provider like Google, GitHub, LDAP, Microsoft Azure AD, etc., for simplified user authentication.
+
+---
+
+Please ensure that all the items in this checklist are completed before proceeding with the Devtron onboarding process. If you have any questions or need assistance, refer to our [official documentation](https://docs.devtron.ai/) or reach out to our support team for help. We're here to ensure a seamless onboarding experience for you and your team!

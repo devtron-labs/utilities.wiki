@@ -22,7 +22,7 @@ Devtron requires a functional Kubernetes cluster to operate. Here's a breakdown 
 --------------
 ### Global Configuration Requirements
 
-Once you have your Devtron stack set up, you'll need to configure Devtron with global configurations for functionalities like access and integrations. Here are a few things you should be ready with in order to configure Devtron Global configurations.
+Once you have your Devtron stack set up, you'll need to configure Devtron with global configurations for functionalities like access and integrations. Here are a few things you should be ready with in order to configure Devtron Global configurations. You can also refer to the complete [Global Documentation](https://docs.devtron.ai/global-configurations)
 
 * **Devtron Host URL:**  
     * The Devtron dashboard URL where Devtron can be accessed. This dashboard can be hosted on a URL such as `devtron.your-organization.com`.
@@ -43,4 +43,4 @@ Once you have your Devtron stack set up, you'll need to configure Devtron with g
     *  [ ] Be prepared with SSO configurations. Devtron supports Single Sign-On (SSO) integrations for user authentication. Configure Devtron to use an SSO provider like Google, GitHub, LDAP, Microsoft Azure AD etc., to simplify user authentication. Refer [Devtron SSO Configuration documentation](https://docs.devtron.ai/global-configurations/authorization/sso-login) 
 
 
-**Note:** This documentation provides a high-level overview of the required information. Refer to the official Devtron documentation ([https://docs.devtron.ai/](https://docs.devtron.ai/)) for detailed instructions on configuration options and installation steps based on your chosen platform and desired setup (Devtron with CI/CD or Helm Dashboard).
+**Note:** This documentation provides a high-level overview of the required information. Refer to the official Devtron documentation ([https://docs.devtron.ai/](https://docs.devtron.ai/)) for detailed instructions on configuration options and installation steps based on your chosen platform and desired setup.

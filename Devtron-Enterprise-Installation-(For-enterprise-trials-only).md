@@ -4,7 +4,7 @@ This guide provides instructions for installing Devtron Enterprise edition or up
 1. Helm installed on your cluster
 2. Access to the Kubernetes cluster where Devtron needs to be installed. (Please ensure that ArgoCD or Argo Workflows are not installed in this cluster as they can interfere in the Devtron installation).
 3. If the cluster has restrictions on internet access please ensure that the registry domain shared along with credentials is whitelisted in the firewall rules.
-4. Username, token, registry and [ent-values.yaml](https://github.com/devtron-labs/utilities/tree/main/scripts/devtron-oss-to-ent/ent-values.yaml)(for fresh installation) or [ent-bom.yaml](scripts/devtron-oss-to-ent/ent-bom.yaml)(for upgrade only) provided by the Devtron Team
+4. Username, token, registry and [ent-values.yaml](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-oss-to-ent/ent-values.yaml)(for fresh installation) or [ent-bom.yaml](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-oss-to-ent/ent-bom.yaml)(for upgrade only) provided by the Devtron Team
 
 ## Setting up credentials and yaml file:
 

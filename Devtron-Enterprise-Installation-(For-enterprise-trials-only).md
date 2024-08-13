@@ -48,18 +48,3 @@ For Upgrade:
    ```bash
    helm install devtron devtron/devtron-operator -f ent-values.yaml --namespace devtroncd --set installer.modules={cicd} --set argo-cd.enabled=true --set security.enabled=true  --set notifier.enabled=true  --set security.trivy.enabled=true --set monitoring.grafana.enabled=true --set components.dashboard.registry=$registry --set components.devtron.registry=$registry --set components.kubelink.registry=$registry --set components.gitsensor.registry=$registry --set security.imageScanner.registry=$registry 
    ```
-
-### If Air-gapped Cluster 
-If the cluster is air-gapped or if whitelisting is not possible, Refer [this document](https://github.com/devtron-labs/utilities/wiki/Devtron-Air%E2%80%90gapped-Installation-(Beta)) for the air-gapped installations.
-
-
-## Running the script to convert Devtron OSS to enterprise version
-Run the following script to convert your cluster from OSS to enterprise:
-
-```bash
-curl -O https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-oss-to-ent/devtron-enterprise.sh && bash devtron-enterprise.sh 
-```
-
-
->>> **PS:** The credentials provided for evaluation or trial purposes will expire once the evaluation or trial period concludes. Please make sure to revert your stack to the OSS version or purchase an enterprise subscription before the trial ends. Continuing to use Devtron enterprise beyond the evaluation period without a valid license may result in a licensing violation.
-

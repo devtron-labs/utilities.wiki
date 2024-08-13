@@ -1,26 +1,31 @@
-## Pre-requisites:
-1. Make sure that the open-source software (OSS) version of Devtron is installed and operational. Refer [install OSS Devtron](https://docs.devtron.ai/install). 
-2. Ensure all needed modules are pre-installed in the OSS version before converting it to Enterprise stack. Updating Devtron using Helm or from GUI post enterprise conversion will convert your stack back to OSS. 
-3. kubectl should be installed and configured to access the Devtron cluster from the terminal where the following script will be executed. 
-4. Throughout the execution of this bash script, ensure appropriate permissions are granted to create files. The script is intended to generate five files for migration YAML and microservice YAML, which will be subsequently applied using kubectl.
+This guide provides instructions for installing Devtron Enterprise edition or upgrading from the open-source (OSS) version to the Enterprise version using Helm.
 
-## Creating ImagepullSecrets:
-1. Ensure to export the username and token variables (issued by Devtron) before proceeding with the next steps.
+## Pre-requisites for User:
+1. Helm installed on your cluster
+2. Access to the Kubernetes cluster where Devtron needs to be installed. (Please ensure that ArgoCD or Argo Workflows are not installed in this cluster as they can interfere in the Devtron installation).
+3. If the cluster has restrictions on internet access please ensure that the registry domain shared along with credentials is whitelisted in the firewall rules.
+4. Username, token, registry and [ent-values.yaml](https://github.com/devtron-labs/utilities/tree/main/scripts/devtron-oss-to-ent/ent-values.yaml)(for fresh installation) or [ent-bom.yaml](scripts/devtron-oss-to-ent/ent-bom.yaml)(for upgrade only) provided by the Devtron Team
+
+## Setting up credentials and yaml file:
+
+Before proceeding with the installation or upgrade, export the username and token variables and create the values.yaml or ent-bom.yaml:
+
 ```bash
 export username=XXXXXXXXXXX
 export token=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
+export registry=XXXXXXXXXXXXXXXXX.XXXXXXXXXXXXXXXXXXXXXXXX.XXX
 ```
-### Unrestricted Internet access or Firewall blocks
-If the cluster has unrestricted internet access, continue to run the following script. Else, if internet access is restricted via a firewall, please ensure that the domain devtronent.azurecr.io is whitelisted in the firewall.
 
-Run the below command to create the imagepull secret:
-```bash
-kubectl create secret docker-registry devtron-image-pull-enterprise\
-    --namespace devtroncd \
-    --docker-server=devtroninc.azurecr.io \
-    --docker-username=$username \
-    --docker-password=$token
-```
+For Fresh Installation:
+    ```
+    vi ent-values.yaml
+    ```
+
+For Upgrade:
+    ```
+    vi ent-bom.yaml
+    ```
+
 ### If Air-gapped Cluster 
 If the cluster is air-gapped or if whitelisting is not possible, Refer [this document](https://github.com/devtron-labs/utilities/wiki/Devtron-Air%E2%80%90gapped-Installation-(Beta)) for the air-gapped installations.
 

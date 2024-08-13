@@ -26,6 +26,29 @@ For Upgrade:
     vi ent-bom.yaml
     ```
 
+## Fresh Installation of Devtron Enterprise
+
+1. Add the Devtron Helm repository:
+   ```bash
+    kubectl create ns devtroncd
+    helm repo add devtron https://helm.devtron.ai
+    helm repo update devtron
+   ```
+   
+2. Create ImagePullSecrets in devtroncd namespace:
+   ```bash
+   kubectl create secret docker-registry devtron-image-pull-enterprise \
+      --namespace devtroncd \
+      --docker-server=$registry \
+      --docker-username=$username \
+      --docker-password=$token
+   ```
+
+3. Install Devtron using Helm:
+   ```bash
+   helm install devtron devtron/devtron-operator -f ent-values.yaml --namespace devtroncd --set installer.modules={cicd} --set argo-cd.enabled=true --set security.enabled=true  --set notifier.enabled=true  --set security.trivy.enabled=true --set monitoring.grafana.enabled=true --set components.dashboard.registry=$registry --set components.devtron.registry=$registry --set components.kubelink.registry=$registry --set components.gitsensor.registry=$registry --set security.imageScanner.registry=$registry 
+   ```
+
 ### If Air-gapped Cluster 
 If the cluster is air-gapped or if whitelisting is not possible, Refer [this document](https://github.com/devtron-labs/utilities/wiki/Devtron-Air%E2%80%90gapped-Installation-(Beta)) for the air-gapped installations.
 

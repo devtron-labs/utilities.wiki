@@ -39,7 +39,6 @@ cd devtron-operator
 sed -i 's/devtroninc.azurecr.io/<TARGET_REGISTRY_URL>/g'  values.yaml
 helm install devtron . -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" 
 ```
-
-Make sure that secret is present in devtroncd and argo namespaces as well as replace `regcred` with name of your imagePullSecret name.
+Make sure to replace the `TARGET_REGISTRY_URL` with the actual registry URL.
 
 Refer the standard [Devtron installation documentation](https://docs.devtron.ai/install/install-devtron-with-cicd-with-gitops#devtron-dashboard) for further steps to get the dashboard and password for admin.

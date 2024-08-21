@@ -3,4 +3,4 @@
   * [Install Devtron with CI/CD and GitOps (Argo CD)](setup/install/install-devtron-with-cicd-with-gitops.md)
   * [Install Devtron without Integrations](setup/install/install-devtron.md)
   * [Install Devtron on Minikube, Microk8s, K3s, Kind, Cloud VMs](setup/install/Install-devtron-on-Minikube-Microk8s-K3s-Kind.md)
-  * [Install Modern Kubernetes Dashboard By Devtron](setup/install/install-modern-kubernetes-dashboard.md)
+  * [Install Kubernetes Dashboard By Devtron](setup/install/install-kubernetes-dashboard-by-devtron.md)

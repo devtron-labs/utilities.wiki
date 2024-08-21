@@ -27,15 +27,17 @@ cd devtron-operator
 ## Devtron Installation
 Once all Devtron images are successfully pushed to your Container Registry, verify it once and then use the following helm commands to install Devtron from the Devtron air-gapped chart downloaded in Step-6 above. Make sure to run the helm install commands from within the `devtron-operator` directory.
 
+### Create devtroncd namespace and imagePull Secret
+```
+kubectl create namespace devtroncd
+kubectl create secret docker-registry devtron-image-pull-enterprise --namespace devtroncd --docker-server=$TARGET_REGISTRY --docker-username=$TARGET_REGISTRY_USERNAME --docker-password=$TARGET_REGISTRY_TOKEN
+```
+
 ### Install 
 ```
 helm install devtron . -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" 
 ```
 
-### Use imagePullSecrets
-```
-helm install devtron . -n devtroncd  --set global.containerRegistry="$TARGET_REGISTRY" --set global.imagePullSecrets[0].name=regcred
-```
 Make sure that secret is present in devtroncd and argo namespaces as well as replace `regcred` with name of your imagePullSecret name.
 
 Refer the standard [Devtron installation documentation](https://docs.devtron.ai/install/install-devtron-with-cicd-with-gitops#devtron-dashboard) for further steps to get the dashboard and password for admin.

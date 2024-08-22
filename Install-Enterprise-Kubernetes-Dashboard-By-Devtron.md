@@ -1,5 +1,6 @@
 ## Pre-requisites
-1. Download [clone-images.sh](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/clone-images.sh) and [devtron-images-ea-ent.txt.source](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source) on the VM which has public internet access as well as access to your private registry.
+1. Make sure that you have podman installed on the VM from where you're executing this script.
+2. Download [clone-images.sh](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/clone-images.sh) and [devtron-images-ea-ent.txt.source](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source) on the VM which has public internet access as well as access to your private registry.
 You can use the following commands:
 ```bash
 wget https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/clone-images.sh
@@ -7,14 +8,15 @@ wget https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtr
 ```
 > You can also push all the images mentioned in [devtron-images-ea-ent.txt.source](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source) manually to your private registry if you wish to and skip to step 6. 
 
-2. Install podman on the VM from where you're executing this script.
 3. Set the values of `SOURCE_REGISTRY_USERNAME` and  `SOURCE_REGISTRY_TOKEN` in `clone-images.sh` file (The values of these variables are separately shared with you over the email by Devtron team).
 4. Set the value of `TARGET_REGISTRY`, `TARGET_REGISTRY_USERNAME`, `TARGET_REGISTRY_TOKEN` as well in `clone-images.sh` file.
 5. Make the script executable and run it:
+
 ```bash
 chmod +x clone-images.sh
 bash clone-images.sh
 ``` 
+
 Wait for all the images to be pushed to your target registry. 
 
 6. Download and unzip the [devtron air-gapped helm chart](https://drive.google.com/file/d/1fM67jCAAjGpazaojGTvHt6Ta_MmrQNqy/view?usp=sharing) on the bastion from which you are able to access your airgapped cluster.

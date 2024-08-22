@@ -8,8 +8,8 @@ wget https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtr
 > You can also push all the images mentioned in [devtron-images-ea-ent.txt.source](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source) manually to your private registry if you wish to and skip to step 6. 
 
 2. Install podman on the VM from where you're executing this script.
-3. Set the values of `SOURCE_REGISTRY_USERNAME` and  `SOURCE_REGISTRY_TOKEN` in clone-images.sh file (The values of these variables are separately shared with you over the email by Devtron team).
-4. Set the value of `TARGET_REGISTRY`, `TARGET_REGISTRY_USERNAME`, `TARGET_REGISTRY_TOKEN` as well in clone-images.sh file.
+3. Set the values of `SOURCE_REGISTRY_USERNAME` and  `SOURCE_REGISTRY_TOKEN` in `clone-images.sh` file (The values of these variables are separately shared with you over the email by Devtron team).
+4. Set the value of `TARGET_REGISTRY`, `TARGET_REGISTRY_USERNAME`, `TARGET_REGISTRY_TOKEN` as well in `clone-images.sh` file.
 5. Make the script executable and run it:
 ```bash
 chmod +x clone-images.sh

@@ -1,8 +1,8 @@
 ## Pre-requisites
-1. Download [clone-images.sh](https://gist.github.com/prakarsh-dt/818ac1c5c4fb29233f57bfc92fb607d4#file-clone-images-sh) and [devtron-images.txt.source](https://gist.github.com/pawan-59/fe5a8f1720fa63723f06b1ca78964beb#file-devtron-images-ea-ent-txt-source) on the VM which has public internet access as well as access to your private registry.
+1. Download [clone-images.sh](https://gist.github.com/pawan-59/fe5a8f1720fa63723f06b1ca78964beb#file-clone-images-sh) and [devtron-images.txt.source](https://gist.github.com/pawan-59/fe5a8f1720fa63723f06b1ca78964beb#file-devtron-images-ea-ent-txt-source) on the VM which has public internet access as well as access to your private registry.
 You can use the following commands:
 ```bash
-wget https://gist.githubusercontent.com/prakarsh-dt/818ac1c5c4fb29233f57bfc92fb607d4/raw/f9e5478a5bc2af88541bbd961e4c159cb8bc9bc0/clone-images.sh
+wget https://gist.githubusercontent.com/pawan-59/fe5a8f1720fa63723f06b1ca78964beb/raw/d320590b32ee481397ecc0a29530d23c1b88b415/clone-images.sh
 wget https://gist.githubusercontent.com/pawan-59/fe5a8f1720fa63723f06b1ca78964beb/raw/3149736875e27ebbd58770ee30a3ade8dc53fac9/devtron-images-ea-ent.txt.source
 ```
 > You can also push all the images mentioned in [devtron-images.txt.source](https://gist.github.com/pawan-59/fe5a8f1720fa63723f06b1ca78964beb#file-devtron-images-ea-ent-txt-source) manually to your private registry if you wish to and skip to step 6. 

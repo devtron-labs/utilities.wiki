@@ -1,11 +1,11 @@
 ## Pre-requisites
-1. Download [clone-images.sh](https://github.com/devtron-labs/utilities/blob/main/scripts/devtron-installation-utlities/kubernetes-dashboard/clone-images.sh) and [devtron-images.txt.source](https://github.com/devtron-labs/utilities/blob/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source) on the VM which has public internet access as well as access to your private registry.
+1. Download [clone-images.sh](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/clone-images.sh) and [devtron-images.txt.source](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source) on the VM which has public internet access as well as access to your private registry.
 You can use the following commands:
 ```bash
 wget https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/clone-images.sh
 wget https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source
 ```
-> You can also push all the images mentioned in [devtron-images-ea-ent.txt.source](https://github.com/devtron-labs/utilities/blob/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source) manually to your private registry if you wish to and skip to step 6. 
+> You can also push all the images mentioned in [devtron-images-ea-ent.txt.source](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source) manually to your private registry if you wish to and skip to step 6. 
 
 2. Install podman on the VM from where you're executing this script.
 3. Set the values of `SOURCE_REGISTRY_USERNAME` and  `SOURCE_REGISTRY_TOKEN` (The values of these variables are separately shared with you over the email by Devtron team)

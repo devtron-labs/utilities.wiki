@@ -30,13 +30,13 @@ Once all Devtron images are successfully pushed to your Container Registry, veri
 ### Create devtroncd namespace and imagePull Secret
 ```
 kubectl create namespace devtroncd
-kubectl create secret docker-registry devtron-image-pull-enterprise --namespace devtroncd --docker-server=$TARGET_REGISTRY --docker-username=$TARGET_REGISTRY_USERNAME --docker-password=$TARGET_REGISTRY_TOKEN
+kubectl create secret docker-registry devtron-image-pull-enterprise --namespace devtroncd --docker-server=$TARGET_REGISTRY_URL --docker-username=$TARGET_REGISTRY_USERNAME --docker-password=$TARGET_REGISTRY_TOKEN
 ```
 
 ### Install 
 ```
 sed -i 's/devtroninc.azurecr.io/<TARGET_REGISTRY_URL>/g'  values.yaml
-helm install devtron . -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" 
+helm install devtron . -n devtroncd --set global.containerRegistry="TARGET_REGISTRY_URL" 
 ```
 Make sure to replace the `TARGET_REGISTRY_URL` with the actual registry URL.
 

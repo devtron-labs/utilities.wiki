@@ -1,11 +1,11 @@
 ## Pre-requisites
-1. Download [clone-images.sh](https://gist.github.com/pawan-59/fe5a8f1720fa63723f06b1ca78964beb#file-clone-images-sh) and [devtron-images.txt.source](https://gist.github.com/pawan-59/fe5a8f1720fa63723f06b1ca78964beb#file-devtron-images-ea-ent-txt-source) on the VM which has public internet access as well as access to your private registry.
+1. Download [clone-images.sh](https://github.com/devtron-labs/utilities/blob/main/scripts/devtron-installation-utlities/kubernetes-dashboard/clone-images.sh) and [devtron-images.txt.source](https://github.com/devtron-labs/utilities/blob/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source) on the VM which has public internet access as well as access to your private registry.
 You can use the following commands:
 ```bash
-wget https://gist.githubusercontent.com/pawan-59/fe5a8f1720fa63723f06b1ca78964beb/raw/d320590b32ee481397ecc0a29530d23c1b88b415/clone-images.sh
-wget https://gist.githubusercontent.com/pawan-59/fe5a8f1720fa63723f06b1ca78964beb/raw/3149736875e27ebbd58770ee30a3ade8dc53fac9/devtron-images-ea-ent.txt.source
+wget https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/clone-images.sh
+wget https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source
 ```
-> You can also push all the images mentioned in [devtron-images-ea-ent.txt.source](https://gist.github.com/pawan-59/fe5a8f1720fa63723f06b1ca78964beb#file-devtron-images-ea-ent-txt-source) manually to your private registry if you wish to and skip to step 6. 
+> You can also push all the images mentioned in [devtron-images-ea-ent.txt.source](https://github.com/devtron-labs/utilities/blob/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source) manually to your private registry if you wish to and skip to step 6. 
 
 2. Install podman on the VM from where you're executing this script.
 3. Set the values of `SOURCE_REGISTRY_USERNAME` and  `SOURCE_REGISTRY_TOKEN` (The values of these variables are separately shared with you over the email by Devtron team)

@@ -35,7 +35,6 @@ kubectl create secret docker-registry devtron-image-pull-enterprise --namespace 
 
 ### Install 
 ```
-cd devtron-operator
 sed -i 's/devtroninc.azurecr.io/<TARGET_REGISTRY_URL>/g'  values.yaml
 helm install devtron . -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" 
 ```

@@ -52,13 +52,14 @@ For Upgrade:
 
 ## Upgrading Existing OSS Devtron to Enterprise
 
-> **Note**: Run the first command only If you installed Devtron before 08-June-2024 and are on a version lower than `0.7.x`, run the following command to get the version:
+> **Note**: Follow Step-1 only If you installed Devtron before 08-June-2024 and are on a version lower than `0.7.x`. Run the following command to get the current Devtron version:
 
 ```bash
 helm list -n devtroncd | grep devtron | awk '{print $10}'
 ```
 
-1. Set the Release Name, Update Labels, and Annotations
+
+1. Follow this Step ONLY if you're running Devtron version lower than `0.7.x`. Set the Release Name, Update Labels, and Annotations
 
 ```bash
 export RELEASE_NAME=devtron
@@ -93,4 +94,4 @@ helm upgrade -n devtroncd devtron devtron/devtron-operator \
   --set security.imageScanner.registry=$registry
 ```
 
-For any issues or additional support, please contact the Devtron support team. :)
+For any issues or additional support, please contact the Devtron Enterprise support team quoted in the email.

@@ -54,7 +54,7 @@ For Upgrade:
 
 > **Note**: Run the first command only if you are on a version lower than `0.7.x`.
 
-### 1. Set the Release Name, Update Labels, and Annotations
+1. Set the Release Name, Update Labels, and Annotations
 
 ```bash
 export RELEASE_NAME=devtron

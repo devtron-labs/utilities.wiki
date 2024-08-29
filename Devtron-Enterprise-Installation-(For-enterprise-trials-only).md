@@ -48,3 +48,45 @@ For Upgrade:
    ```bash
    helm install devtron devtron/devtron-operator -f ent-values.yaml --namespace devtroncd --set installer.modules={cicd} --set argo-cd.enabled=true --set security.enabled=true  --set notifier.enabled=true  --set security.trivy.enabled=true --set monitoring.grafana.enabled=true --set components.dashboard.registry=$registry --set components.devtron.registry=$registry --set components.kubelink.registry=$registry --set components.gitsensor.registry=$registry --set security.imageScanner.registry=$registry 
    ```
+
+
+## Upgrading Existing OSS Devtron to Enterprise
+
+> **Note**: Run the first command only if you are on a version lower than `0.7.x`.
+
+### 1. Set the Release Name, Update Labels, and Annotations
+
+```bash
+export RELEASE_NAME=devtron
+
+kubectl -n devtron-ci label sa --all "app.kubernetes.io/managed-by=Helm" --overwrite
+kubectl -n devtron-ci annotate sa --all "meta.helm.sh/release-name=$RELEASE_NAME" "meta.helm.sh/release-namespace=devtroncd" --overwrite
+
+kubectl -n devtron-cd label sa --all "app.kubernetes.io/managed-by=Helm" --overwrite
+kubectl -n devtron-cd annotate sa --all "meta.helm.sh/release-name=$RELEASE_NAME" "meta.helm.sh/release-namespace=devtroncd" --overwrite
+```
+2. Create ImagePullSecrets in `devtroncd` and Run `helm repo update`
+
+```bash
+helm repo add devtron https://helm.devtron.ai
+helm repo update devtron
+
+kubectl create secret docker-registry devtron-image-pull-enterprise \
+  --namespace devtroncd \
+  --docker-server=$registry \
+  --docker-username=$username \
+  --docker-password=$token
+```
+3. Upgrade the Devtron Stack
+```bash
+helm upgrade -n devtroncd devtron devtron/devtron-operator \
+  --reuse-values \
+  -f ent-bom.yaml \
+  --set components.dashboard.registry=$registry \
+  --set components.devtron.registry=$registry \
+  --set components.kubelink.registry=$registry \
+  --set components.gitsensor.registry=$registry \
+  --set security.imageScanner.registry=$registry
+```
+
+For any issues or additional support, please contact the Devtron support team. :)

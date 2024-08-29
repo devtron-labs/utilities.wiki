@@ -52,7 +52,11 @@ For Upgrade:
 
 ## Upgrading Existing OSS Devtron to Enterprise
 
-> **Note**: Run the first command only if you are on a version lower than `0.7.x`.
+> **Note**: If you installed Devtron before 08-June-2024 and are on a version lower than `0.7.x`, run the following command to get the version:
+
+```bash
+helm list -n devtroncd | grep devtron | awk '{print $10}'
+```
 
 1. Set the Release Name, Update Labels, and Annotations
 

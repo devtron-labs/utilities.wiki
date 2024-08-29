@@ -1,14 +1,24 @@
-This guide provides instructions for installing Devtron Enterprise edition or upgrading from the open-source (OSS) version to the Enterprise version using Helm.
+This guide provides detailed instructions for installing the Devtron Enterprise edition or upgrading from the open-source (OSS) version to the Enterprise version using Helm.
 
-## Pre-requisites for User:
-1. Helm cli installed
-2. Access to the Kubernetes cluster where Devtron needs to be installed. (Please ensure that ArgoCD or Argo Workflows are not installed in this cluster as they can interfere in the Devtron installation).
-3. If the cluster has restrictions on internet access please ensure that the registry domain `*.azurecr.io` shared along with credentials is whitelisted in the firewall rules.
-4. Username, token, registry and [ent-values.yaml](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-oss-to-ent/ent-values.yaml)(for fresh installation) or [ent-bom.yaml](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-oss-to-ent/ent-bom.yaml)(for upgrade only) provided by the Devtron Team
+## Prerequisites
 
-## Setting up credentials and yaml file:
+Before you begin, ensure the following:
 
-Before proceeding with the installation or upgrade, export the username and token variables and create the values.yaml or ent-bom.yaml:
+1. **Helm CLI Installed**: Ensure that Helm is installed on your local machine.
+2. **Access to Kubernetes Cluster**: You must have access to the Kubernetes cluster where Devtron will be installed.  
+   > **Important:** Make sure that neither ArgoCD nor Argo Workflows are installed on this cluster, as they may interfere with the Devtron installation.
+3. **Internet Access Restrictions**: If your cluster restricts internet access, whitelist the registry domain `*.azurecr.io` (provided along with credentials) in the firewall rules.
+4. **Credentials**: Have the following ready, provided by the Devtron team:
+   - Username
+   - Token
+   - Registry
+   - [ent-values.yaml](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-oss-to-ent/ent-values.yaml) (for fresh installation)
+   - [ent-bom.yaml](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-oss-to-ent/ent-bom.yaml) (for upgrade only)
+
+
+## Setting Up Credentials and YAML Files
+
+Before proceeding with the installation or upgrade, export the username and token variables, and create the `ent-values.yaml` or `ent-bom.yaml` file.
 
 ```bash
 export username=XXXXXXXXXXX
@@ -52,14 +62,14 @@ For Upgrade:
 
 ## Upgrading Existing OSS Devtron to Enterprise
 
-> **Note**: Follow Step-1 only If you installed Devtron before 08-June-2024 and are on a version lower than `0.7.x`. Run the following command to get the current Devtron version:
+> **Note**: Follow Step 1 only if you installed Devtron before June 8, 2024, and are on a version lower than `0.7.x`. Run the following command to check your current Devtron version:
 
 ```bash
 helm list -n devtroncd | grep devtron | awk '{print $10}'
 ```
 
-
-1. Follow this Step ONLY if you're running Devtron version lower than `0.7.x`. Set the Release Name, Update Labels, and Annotations
+1. **Set Release Name, Update Labels, and Annotations**  
+   _(Only if running Devtron version lower than `0.7.x`)_:
 
 ```bash
 export RELEASE_NAME=devtron

@@ -105,7 +105,7 @@ kubectl create secret docker-registry devtron-image-pull-enterprise \
   --docker-username=$username \
   --docker-password=$token
 ```
-> **Note**: If you have received a custom ent-bom.yaml file from the Devtron team, please use that file during installation. If not, you can proceed with the default file provided above.
+> **Note**: If you have received a custom ent-bom.yaml file from the Devtron team, please use that file during upgrade. If not, you can proceed with the default file provided above.
 
 
 3. Upgrade the Devtron Stack

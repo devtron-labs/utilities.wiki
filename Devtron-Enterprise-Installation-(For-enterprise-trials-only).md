@@ -53,10 +53,23 @@ For Upgrade:
       --docker-username=$username \
       --docker-password=$token
    ```
+> **Note**: If you have received a custom ent-values.yaml file from the Devtron team, please use that file during installation. If not, you can proceed with the default file provided above.
 
-3. Install Devtron using Helm:
+3. Installing Devtron Without Integrations
    ```bash
-   helm install devtron devtron/devtron-operator -f ent-values.yaml --namespace devtroncd --set installer.modules={cicd} --set argo-cd.enabled=true --set security.enabled=true  --set notifier.enabled=true  --set security.trivy.enabled=true --set monitoring.grafana.enabled=true --set components.dashboard.registry=$registry --set components.devtron.registry=$registry --set components.kubelink.registry=$registry --set components.gitsensor.registry=$registry --set security.imageScanner.registry=$registry 
+   helm install -n devtroncd devtron  devtron/devtron-operator  -f ent-values.yaml \
+   --set components.dashboard.registry=$registry --set components.devtron.registry=$registry \
+   --set components.kubelink.registry=$registry
+   ```
+ 
+   Installing Devtron Full Mode:
+   ```bash
+   helm install devtron devtron/devtron-operator -f ent-values.yaml --namespace devtroncd \
+   --set installer.modules={cicd} --set argo-cd.enabled=true --set security.enabled=true  \
+   --set notifier.enabled=true  --set security.trivy.enabled=true --set monitoring.grafana.enabled=true \
+   --set components.dashboard.registry=$registry --set components.devtron.registry=$registry \
+   --set components.kubelink.registry=$registry --set components.gitsensor.registry=$registry \
+   --set security.imageScanner.registry=$registry 
    ```
 
 
@@ -92,6 +105,9 @@ kubectl create secret docker-registry devtron-image-pull-enterprise \
   --docker-username=$username \
   --docker-password=$token
 ```
+> **Note**: If you have received a custom ent-bom.yaml file from the Devtron team, please use that file during installation. If not, you can proceed with the default file provided above.
+
+
 3. Upgrade the Devtron Stack
 ```bash
 helm upgrade -n devtroncd devtron devtron/devtron-operator \

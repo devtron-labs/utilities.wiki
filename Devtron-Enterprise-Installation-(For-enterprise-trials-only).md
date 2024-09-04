@@ -55,7 +55,7 @@ For Upgrade:
    ```
 > **Note**: If you have received a custom ent-values.yaml file from the Devtron team, please use that file during installation. If not, you can proceed with the default file provided above.
 
-3. Installing Devtron Without Integrations
+3. Installing Devtron Without Integrations (Devtron Enterprise Kubernetes Dashboard)
    ```bash
    helm install -n devtroncd devtron  devtron/devtron-operator  -f ent-values.yaml \
    --set components.dashboard.registry=$registry --set components.devtron.registry=$registry \

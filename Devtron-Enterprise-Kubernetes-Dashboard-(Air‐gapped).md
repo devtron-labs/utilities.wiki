@@ -1,3 +1,5 @@
+> This documentation is for installing Devtron in air-gapped clusters. If your cluster is NOT air-gapped, consider Installing Devtron referring this [documentation](https://github.com/devtron-labs/utilities/wiki/Devtron-Enterprise-Installation-(For-enterprise-trials-only)) as air-gapped installations have certain limitations.
+
 ## Pre-requisites
 1. Make sure that you have podman installed on the VM from where you're executing this script.
 2. Download [clone-images.sh](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/clone-images.sh) and [devtron-images-ea-ent.txt.source](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-installation-utlities/kubernetes-dashboard/devtron-images-ea-ent.txt.source) on the VM which has public internet access as well as access to your private registry.

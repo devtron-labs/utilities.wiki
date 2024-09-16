@@ -1,3 +1,5 @@
+> This documentation is for installing Devtron in air-gapped clusters. If your cluster is NOT air-gapped, consider Installing Devtron referring this [documentation](https://github.com/devtron-labs/utilities/wiki/Devtron-Enterprise-Installation-(For-enterprise-trials-only)) as air-gapped installations have certain limitations.
+
 ## Pre-requisites
 1. Download [clone-images.sh](https://gist.github.com/prakarsh-dt/818ac1c5c4fb29233f57bfc92fb607d4#file-clone-images-sh) and [devtron-images.txt.source](https://gist.github.com/prakarsh-dt/818ac1c5c4fb29233f57bfc92fb607d4#file-devtron-images-txt-source) on the VM which has public internet access as well as access to your private registry.
 You can use the following commands:

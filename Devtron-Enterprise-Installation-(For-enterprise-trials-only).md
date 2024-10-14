@@ -69,7 +69,9 @@ For Upgrade:
    --set notifier.enabled=true  --set security.trivy.enabled=true --set monitoring.grafana.enabled=true \
    --set components.dashboard.registry=$registry --set components.devtron.registry=$registry \
    --set components.kubelink.registry=$registry --set components.gitsensor.registry=$registry \
-   --set security.imageScanner.registry=$registry 
+   --set security.imageScanner.registry=$registry \
+   --set devtronEnterprise.casbin.registry=$registry \
+   --set devtronEnterprise.scoop.registry=$registry
    ```
 
 
@@ -117,7 +119,9 @@ helm upgrade -n devtroncd devtron devtron/devtron-operator \
   --set components.devtron.registry=$registry \
   --set components.kubelink.registry=$registry \
   --set components.gitsensor.registry=$registry \
-  --set security.imageScanner.registry=$registry
+  --set security.imageScanner.registry=$registry \
+  --set devtronEnterprise.casbin.registry=$registry \
+  --set devtronEnterprise.scoop.registry=$registry
 ```
 
 For any issues or additional support, please contact the Devtron Enterprise support team quoted in the email.

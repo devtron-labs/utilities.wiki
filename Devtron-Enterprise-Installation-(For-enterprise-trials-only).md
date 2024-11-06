@@ -59,7 +59,9 @@ For Upgrade:
    ```bash
    helm install -n devtroncd devtron  devtron/devtron-operator  -f ent-values.yaml \
    --set components.dashboard.registry=$registry --set components.devtron.registry=$registry \
-   --set components.kubelink.registry=$registry --set devtronEnterprise.casbin.registry=$registry
+   --set components.kubelink.registry=$registry --set devtronEnterprise.casbin.registry=$registry \
+   --set devtronEnterprise.scoop.registry=$registry
+
    ```
  
    Installing Devtron Full Mode:

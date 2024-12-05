@@ -5,8 +5,8 @@ This guide provides detailed instructions for installing the Devtron Enterprise 
 Before you begin, ensure the following:
 
 1. **Helm CLI/Kubectl Installed**: 
-* Ensure that Helm is installed on your local machine. If not, please refer to the installation guide here: [Helm Installation Guide](https://helm.sh/docs/intro/install/#from-script).
-* Ensure kubectl is installed and working. If not, refer to the installation guide here: [Kubectl Installation Guide](https://kubernetes.io/docs/tasks/tools/#kubectl).
+   * Ensure that Helm is installed on your local machine. If not, please refer to the installation guide here: [Helm Installation Guide](https://helm.sh/docs/intro/install/#from-script).
+   * Ensure kubectl is installed and working. If not, refer to the installation guide here: [Kubectl Installation Guide](https://kubernetes.io/docs/tasks/tools/#kubectl).
 
 2. **Access to Kubernetes Cluster**: You must have access to the Kubernetes cluster where Devtron will be installed.  
    > **Important:** Make sure that neither ArgoCD nor Argo Workflows are installed on this cluster, as they may interfere with the Devtron installation.

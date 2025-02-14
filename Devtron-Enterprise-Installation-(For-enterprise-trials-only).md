@@ -10,31 +10,29 @@ Before you begin, ensure the following:
 
 2. **Access to Kubernetes Cluster**: You must have access to the Kubernetes cluster where Devtron will be installed.  
    > **Important:** Make sure that neither ArgoCD nor Argo Workflows are installed on this cluster, as they may interfere with the Devtron installation.
-3. **Internet Access Restrictions**: If your cluster restricts internet access, whitelist the registry domain `*.azurecr.io` (provided along with credentials) in the firewall rules.
+3. **Internet Access Restrictions**: If your cluster restricts internet access, whitelist the registry domain `asia-south1-docker.pkg.dev` (provided along with credentials) in the firewall rules.
 4. **Credentials**: Have the following ready, provided by the Devtron team:
    - Username
-   - Token
+   - Service-Account
    - Registry
-   - [ent-values.yaml](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-oss-to-ent/ent-values.yaml) (for fresh installation)
-   - [ent-bom.yaml](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-oss-to-ent/ent-bom.yaml) (for upgrade only)
+   - [ent-bom.yaml](https://raw.githubusercontent.com/devtron-labs/utilities/main/scripts/devtron-oss-to-ent/ent-bom.yaml)
 
 
 ## Setting Up Credentials and YAML Files
 
-Before proceeding with the installation or upgrade, export the username and token variables, and create the `ent-values.yaml` or `ent-bom.yaml` file.
+Before proceeding with the installation or upgrade, export the username, registry and create the `ent-bom.yaml`, `sa-image-pull.json` file.
 
 ```bash
 export username=XXXXXXXXXXX
-export token=XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 export registry=XXXXXXXXXXXXXXXXX.XXXXXXXXXXXXXXXXXXXXXXXX.XXX
 ```
 
-For Fresh Installation:
+Create the service-account file:
     ```
-    vi ent-values.yaml
+    vi sa-image-pull.json
     ```
 
-For Upgrade:
+Create the yaml file:
     ```
     vi ent-bom.yaml
     ```
@@ -51,16 +49,16 @@ For Upgrade:
 2. Create ImagePullSecrets in devtroncd namespace:
    ```bash
    kubectl create secret docker-registry devtron-image-pull-enterprise \
-      --namespace devtroncd \
-      --docker-server=$registry \
-      --docker-username=$username \
-      --docker-password=$token
+     --namespace devtroncd \
+     --docker-server=$registry \
+     --docker-username=$username \
+     --docker-password="$(cat sa-image-pull.json)"
    ```
-> **Note**: If you have received a custom ent-values.yaml file from the Devtron team, please use that file during installation. If not, you can proceed with the default file provided above.
+> **Note**: If you have received a custom ent-bom.yaml file from the Devtron team, please use that file during installation. If not, you can proceed with the default file provided above.
 
 3. Installing Devtron Without Integrations (Devtron Enterprise Kubernetes Dashboard)
    ```bash
-   helm install -n devtroncd devtron  devtron/devtron-operator  -f ent-values.yaml \
+   helm install -n devtroncd devtron  devtron/devtron-operator  -f ent-bom.yaml \
    --set components.dashboard.registry=$registry --set components.devtron.registry=$registry \
    --set components.kubelink.registry=$registry --set devtronEnterprise.casbin.registry=$registry \
    --set devtronEnterprise.scoop.registry=$registry
@@ -69,7 +67,7 @@ For Upgrade:
  
    Installing Devtron Full Mode:
    ```bash
-   helm install devtron devtron/devtron-operator -f ent-values.yaml --namespace devtroncd \
+   helm install devtron devtron/devtron-operator -f ent-bom.yaml --namespace devtroncd \
    --set installer.modules={cicd} --set argo-cd.enabled=true --set security.enabled=true  \
    --set notifier.enabled=true  --set security.trivy.enabled=true --set monitoring.grafana.enabled=true \
    --set components.dashboard.registry=$registry --set components.devtron.registry=$registry \
@@ -110,7 +108,7 @@ kubectl create secret docker-registry devtron-image-pull-enterprise \
   --namespace devtroncd \
   --docker-server=$registry \
   --docker-username=$username \
-  --docker-password=$token
+  --docker-password="$(cat sa-image-pull.json)"
 ```
 > **Note**: If you have received a custom ent-bom.yaml file from the Devtron team, please use that file during upgrade. If not, you can proceed with the default file provided above.
 

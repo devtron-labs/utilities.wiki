@@ -11,7 +11,18 @@ wget https://raw.githubusercontent.com/devtron-labs/charts/refs/heads/main/chart
 
 2. Install docker on the VM from where you're executing this script.
 3. Set the value of `TARGET_REGISTRY`, `TARGET_REGISTRY_USERNAME`, `TARGET_REGISTRY_TOKEN` as well.
-4. Make the script executable and run it:
+4. Platform Selection:
+- For Linux/amd64
+```bash
+export PLATFORM="linux/amd64"
+```
+
+- For Linux/arm64
+```bash
+export PLATFORM="linux/arm64"
+```
+
+5. Make the script executable and run it:
 ```bash
 chmod +x clone-images.sh
 bash clone-images.sh

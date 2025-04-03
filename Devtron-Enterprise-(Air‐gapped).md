@@ -1,10 +1,10 @@
-> This documentation is for installing Devtron in air-gapped clusters. If your cluster is NOT air-gapped, consider Installing Devtron referring this [documentation](https://github.com/devtron-labs/utilities/wiki/Devtron-Enterprise-Installation-(For-enterprise-trials-only)) as air-gapped installations have certain limitations.
+> This documentation is for installing Devtron in air-gapped clusters. If your cluster is NOT air-gapped, consider Installing Devtron referring this [documentation](https://docs.devtron.ai/enterprise-license) as air-gapped installations have certain limitations.
 
 ## Pre-requisites
 1. Download [clone-images.sh](https://gist.githubusercontent.com/akshatsinha007/67b87fbaa3fc41f2400afcc990a22fff/raw/ad4b95d3dd51dbeec46bf3efa60965c758fa2824/clone.sh) and [devtron-images.txt.source](https://raw.githubusercontent.com/devtron-labs/charts/refs/heads/main/charts/devtron-enterprise/devtron-images.txt.source) on the VM which has public internet access as well as access to your private registry.
 You can use the following commands:
 ```bash
-wget https://gist.githubusercontent.com/akshatsinha007/67b87fbaa3fc41f2400afcc990a22fff/raw/ad4b95d3dd51dbeec46bf3efa60965c758fa2824/clone.sh
+wget https://gist.githubusercontent.com/akshatsinha007/67b87fbaa3fc41f2400afcc990a22fff/raw/23d86c237d1d055eccfd8b78e455283b79f5b8c3/clone-images.sh
 wget https://raw.githubusercontent.com/devtron-labs/charts/refs/heads/main/charts/devtron-enterprise/devtron-images.txt.source
 ```
 > You can also push all the images mentioned in [devtron-images.txt.source](https://raw.githubusercontent.com/devtron-labs/charts/refs/heads/main/charts/devtron-enterprise/devtron-images.txt.source) manually to your private registry if you wish to and skip to step 6. 
@@ -68,12 +68,12 @@ Use the below command to install Devtron without any Integrations
 
 1. Without `imagePullSecrets`:
     ```bash
-    helm install devtron <devtron-chart-file> -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set devtron.installer.modules={} --set monitoring.grafana.enabled=false --set notifier.enabled=false  --set security.enabled=false --set security.trivy.enabled=false 
+    helm install devtron <devtron-chart-file> -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set devtron.installer.modules={} --set devtron.monitoring.grafana.enabled=false --set devtron.notifier.enabled=false  --set devtron.security.enabled=false --set devtron.security.trivy.enabled=false 
     ```
 
 2. With `imagePullSecrets`:
     ```bash
-    helm install devtron <devtron-chart-file> -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" --set devtron.global.imagePullSecrets[0].name=devtron-imagepull --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set devtron.installer.modules={} --set monitoring.grafana.enabled=false --set notifier.enabled=false  --set security.enabled=false --set security.trivy.enabled=false 
+    helm install devtron <devtron-chart-file> -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" --set devtron.global.imagePullSecrets[0].name=devtron-imagepull --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set devtron.installer.modules={} --set devtron.monitoring.grafana.enabled=false --set devtron.notifier.enabled=false  --set devtron.security.enabled=false --set devtron.security.trivy.enabled=false 
     ```
 
 ### Installing Devtron with CI/CD Mode
@@ -81,7 +81,7 @@ Use the below command to install Devtron with only the CI/CD module
 
 1. Without `imagePullSecrets`:
     ```bash
-    helm install devtron <devtron-chart-file> -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set monitoring.grafana.enabled=false --set notifier.enabled=false  --set security.enabled=false --set security.trivy.enabled=false 
+    helm install devtron <devtron-chart-file> -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set devtron.monitoring.grafana.enabled=false --set devtron.notifier.enabled=false  --set devtron.security.enabled=false --set devtron.security.trivy.enabled=false 
     ```
 
 2. With `imagePullSecrets`:
@@ -95,12 +95,12 @@ Use the below command to install Devtron with the CI/CD module and Argo CD
 
 1. Without `imagePullSecrets`:
     ```bash
-    helm install devtron <devtron-chart-file> --create-namespace -n devtroncd --set argo-cd.enabled=true --set global.containerRegistry="$TARGET_REGISTRY" --set devtron.argo-cd.global.image.repository="${TARGET_REGISTRY}/argocd" --set devtron.argo-cd.redis.image.repository="${TARGET_REGISTRY}/redis" --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set monitoring.grafana.enabled=false --set notifier.enabled=false  --set security.enabled=false --set security.trivy.enabled=false 
+    helm install devtron <devtron-chart-file> --create-namespace -n devtroncd --set devtron.argo-cd.enabled=true --set global.containerRegistry="$TARGET_REGISTRY" --set devtron.argo-cd.global.image.repository="${TARGET_REGISTRY}/argocd" --set devtron.argo-cd.redis.image.repository="${TARGET_REGISTRY}/redis" --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set devtron.monitoring.grafana.enabled=false --set devtron.notifier.enabled=false  --set devtron.security.enabled=false --set devtron.security.trivy.enabled=false 
     ```
 
 2. With `imagePullSecrets`:
     ```bash
-    helm install devtron <devtron-chart-file> --create-namespace -n devtroncd --set devtron.argo-cd.enabled=true --set global.containerRegistry="$TARGET_REGISTRY" --set devtron.argo-cd.global.image.repository="${TARGET_REGISTRY}/argocd" --set devtron.argo-cd.redis.image.repository="${TARGET_REGISTRY}/redis" --set global.imagePullSecrets[0].name=devtron-imagepull --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set monitoring.grafana.enabled=false --set notifier.enabled=false  --set security.enabled=false --set security.trivy.enabled=false 
+    helm install devtron <devtron-chart-file> --create-namespace -n devtroncd --set devtron.argo-cd.enabled=true --set global.containerRegistry="$TARGET_REGISTRY" --set devtron.argo-cd.global.image.repository="${TARGET_REGISTRY}/argocd" --set devtron.argo-cd.redis.image.repository="${TARGET_REGISTRY}/redis" --set global.imagePullSecrets[0].name=devtron-imagepull --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set devtron.monitoring.grafana.enabled=false --set devtron.notifier.enabled=false  --set devtron.security.enabled=false --set devtron.security.trivy.enabled=false 
     ```
 
 ---

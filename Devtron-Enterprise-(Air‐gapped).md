@@ -1,47 +1,109 @@
 > This documentation is for installing Devtron in air-gapped clusters. If your cluster is NOT air-gapped, consider Installing Devtron referring this [documentation](https://github.com/devtron-labs/utilities/wiki/Devtron-Enterprise-Installation-(For-enterprise-trials-only)) as air-gapped installations have certain limitations.
 
 ## Pre-requisites
-1. Download [clone-images.sh](https://gist.github.com/prakarsh-dt/818ac1c5c4fb29233f57bfc92fb607d4#file-clone-images-sh) and [devtron-images.txt.source](https://gist.github.com/prakarsh-dt/818ac1c5c4fb29233f57bfc92fb607d4#file-devtron-images-txt-source) on the VM which has public internet access as well as access to your private registry.
+1. Download [clone-images.sh](https://gist.githubusercontent.com/akshatsinha007/67b87fbaa3fc41f2400afcc990a22fff/raw/ad4b95d3dd51dbeec46bf3efa60965c758fa2824/clone.sh) and [devtron-images.txt.source](https://raw.githubusercontent.com/devtron-labs/charts/refs/heads/main/charts/devtron-enterprise/devtron-images.txt.source) on the VM which has public internet access as well as access to your private registry.
 You can use the following commands:
 ```bash
-wget https://gist.githubusercontent.com/prakarsh-dt/818ac1c5c4fb29233f57bfc92fb607d4/raw/f9e5478a5bc2af88541bbd961e4c159cb8bc9bc0/clone-images.sh
-wget https://gist.githubusercontent.com/prakarsh-dt/818ac1c5c4fb29233f57bfc92fb607d4/raw/f9e5478a5bc2af88541bbd961e4c159cb8bc9bc0/devtron-images.txt.source
+wget https://gist.githubusercontent.com/akshatsinha007/67b87fbaa3fc41f2400afcc990a22fff/raw/ad4b95d3dd51dbeec46bf3efa60965c758fa2824/clone.sh
+wget https://raw.githubusercontent.com/devtron-labs/charts/refs/heads/main/charts/devtron-enterprise/devtron-images.txt.source
 ```
-> You can also push all the images mentioned in [devtron-images.txt.source](https://gist.github.com/prakarsh-dt/818ac1c5c4fb29233f57bfc92fb607d4#file-devtron-images-txt-source) manually to your private registry if you wish to and skip to step 6. 
+> You can also push all the images mentioned in [devtron-images.txt.source](https://raw.githubusercontent.com/devtron-labs/charts/refs/heads/main/charts/devtron-enterprise/devtron-images.txt.source) manually to your private registry if you wish to and skip to step 6. 
 
-2. Install podman on the VM from where you're executing this script.
-3. Set the values of `SOURCE_REGISTRY_USERNAME` and  `SOURCE_REGISTRY_TOKEN` (The values of these variables are separately shared with you over the email by Devtron team)
-4. Set the value of `TARGET_REGISTRY`, `TARGET_REGISTRY_USERNAME`, `TARGET_REGISTRY_TOKEN` as well.
-5. Make the script executable and run it:
+2. Install docker on the VM from where you're executing this script.
+3. Set the value of `TARGET_REGISTRY`, `TARGET_REGISTRY_USERNAME`, `TARGET_REGISTRY_TOKEN` as well.
+4. Make the script executable and run it:
 ```bash
 chmod +x clone-images.sh
 bash clone-images.sh
 ``` 
 Wait for all the images to be pushed to your target registry. 
 
-6. Download and unzip the [devtron air-gapped helm chart](https://drive.google.com/file/d/1JgAMN8bmrzb_082nZX68qIC9YUIzMdPU/view?usp=sharing) on the bastion from which you are able to access your airgapped cluster.
-```
-tar -xzvf devtron-operator-0.22.58.tgz
-cd devtron-operator
-```
-
-
 ## Devtron Installation
-Once all Devtron images are successfully pushed to your Container Registry, verify it once and then use the following helm commands to install Devtron from the Devtron air-gapped chart downloaded in Step-6 above. Make sure to run the helm install commands from within the `devtron-operator` directory.
+Once all Devtron images are successfully pushed to your Container Registry, verify it once and then use the following helm commands to install Devtron.
 
-### Install with CICD module only
-```
-helm install devtron . --create-namespace -n devtroncd --set installer.modules={cicd} --set global.containerRegistry="$TARGET_REGISTRY" 
-```
-### Install with Argo CD
-```
-helm install devtron . --create-namespace -n devtroncd --set installer.modules={cicd} --set argo-cd.enabled=true --set global.containerRegistry="$TARGET_REGISTRY" --set argo-cd.global.image.repository="${TARGET_REGISTRY}/argocd" --set argo-cd.redis.image.repository="${TARGET_REGISTRY}/redis"
-```
+Before starting, ensure you have created an image pull secret for your registry if authentication is required.
 
-### Use imagePullSecrets
-```
-helm install devtron . --create-namespace -n devtroncd --set installer.modules={cicd} --set argo-cd.enabled=true --set global.containerRegistry="$TARGET_REGISTRY" --set argo-cd.global.image.repository="${TARGET_REGISTRY}/argocd" --set argo-cd.redis.image.repository="${TARGET_REGISTRY}/redis" --set global.imagePullSecrets[0].name=regcred
-```
-Make sure that secret is present in devtroncd and argo namespaces as well as replace `regcred` with name of your imagePullSecret name.
+1. Create the namespace (if not already created)
+    ```bash
+    kubectl create ns devtroncd
+    ```
 
-Refer the standard [Devtron installation documentation](https://docs.devtron.ai/install/install-devtron-with-cicd-with-gitops#devtron-dashboard) for further steps to get the dashboard and password for admin.
+2. Create the Docker registry secret
+    ```bash
+    kubectl create secret docker-registry devtron-imagepull \
+      --namespace devtroncd \
+      --docker-server=$TARGET_REGISTRY \
+      --docker-username=$TARGET_REGISTRY_USERNAME \
+      --docker-password=$TARGET_REGISTRY_TOKEN
+    ```
+    If you are installing Devtron with the CI/CD module or using Argo CD, create the secret in the following namespaces else, you can skip this step-:
+    ```bash
+    kubectl create secret docker-registry devtron-imagepull \
+      --namespace devtron-cd \
+      --docker-server=$TARGET_REGISTRY \
+      --docker-username=$TARGET_REGISTRY_USERNAME \
+      --docker-password=$TARGET_REGISTRY_TOKEN
+    kubectl create secret docker-registry devtron-imagepull \
+      --namespace devtron-ci \
+      --docker-server=$TARGET_REGISTRY \
+      --docker-username=$TARGET_REGISTRY_USERNAME \
+      --docker-password=$TARGET_REGISTRY_TOKEN
+    kubectl create secret docker-registry devtron-imagepull \
+      --namespace argo \
+      --docker-server=$TARGET_REGISTRY \
+      --docker-username=$TARGET_REGISTRY_USERNAME \
+      --docker-password=$TARGET_REGISTRY_TOKEN
+    ```
+
+### Get the latest Devtron Helm Chart
+
+``` bash
+helm pull devtron-enterprise --repo http://helm.devtron.ai
+```
+This would download the tar file of the devtron-enterprise chart, Make sure to replace the `<devtron-chart-file>` in the installation commands with this file name.
+
+### Install Devtron without any Integration (Devtron Dashboard)
+
+Use the below command to install Devtron without any Integrations
+
+1. Without `imagePullSecrets`:
+    ```bash
+    helm install devtron <devtron-chart-file> -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set devtron.installer.modules={} --set monitoring.grafana.enabled=false --set notifier.enabled=false  --set security.enabled=false --set security.trivy.enabled=false 
+    ```
+
+2. With `imagePullSecrets`:
+    ```bash
+    helm install devtron <devtron-chart-file> -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" --set devtron.global.imagePullSecrets[0].name=devtron-imagepull --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set devtron.installer.modules={} --set monitoring.grafana.enabled=false --set notifier.enabled=false  --set security.enabled=false --set security.trivy.enabled=false 
+    ```
+
+### Installing Devtron with CI/CD Mode
+Use the below command to install Devtron with only the CI/CD module
+
+1. Without `imagePullSecrets`:
+    ```bash
+    helm install devtron <devtron-chart-file> -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set monitoring.grafana.enabled=false --set notifier.enabled=false  --set security.enabled=false --set security.trivy.enabled=false 
+    ```
+
+2. With `imagePullSecrets`:
+    ```bash
+    helm install devtron <devtron-chart-file> -n devtroncd --set global.containerRegistry="$TARGET_REGISTRY" --set global.imagePullSecrets[0].name=devtron-imagepull --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true
+    ```
+
+### Install Devtron with CICD Mode including Argocd
+
+Use the below command to install Devtron with the CI/CD module and Argo CD
+
+1. Without `imagePullSecrets`:
+    ```bash
+    helm install devtron <devtron-chart-file> --create-namespace -n devtroncd --set argo-cd.enabled=true --set global.containerRegistry="$TARGET_REGISTRY" --set devtron.argo-cd.global.image.repository="${TARGET_REGISTRY}/argocd" --set devtron.argo-cd.redis.image.repository="${TARGET_REGISTRY}/redis" --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set monitoring.grafana.enabled=false --set notifier.enabled=false  --set security.enabled=false --set security.trivy.enabled=false 
+    ```
+
+2. With `imagePullSecrets`:
+    ```bash
+    helm install devtron <devtron-chart-file> --create-namespace -n devtroncd --set devtron.argo-cd.enabled=true --set global.containerRegistry="$TARGET_REGISTRY" --set devtron.argo-cd.global.image.repository="${TARGET_REGISTRY}/argocd" --set devtron.argo-cd.redis.image.repository="${TARGET_REGISTRY}/redis" --set global.imagePullSecrets[0].name=devtron-imagepull --set-string devtron.components.devtron.customOverrides.IS_AIR_GAP_ENVIRONMENT=true --set monitoring.grafana.enabled=false --set notifier.enabled=false  --set security.enabled=false --set security.trivy.enabled=false 
+    ```
+
+---
+
+## Next Steps
+After installation, refer [Devtron installation documentation](https://docs.devtron.ai/install/install-devtron-with-cicd-with-gitops#devtron-dashboard) for further steps, including obtaining the dashboard URL and the admin password.

@@ -1,10 +1,10 @@
 > This documentation is for installing Devtron in air-gapped clusters. If your cluster is NOT air-gapped, consider Installing Devtron referring this [documentation](https://docs.devtron.ai/enterprise-license) as air-gapped installations have certain limitations.
 
 ## Pre-requisites
-1. Download [clone-images.sh](https://gist.githubusercontent.com/akshatsinha007/67b87fbaa3fc41f2400afcc990a22fff/raw/ad4b95d3dd51dbeec46bf3efa60965c758fa2824/clone.sh) and [devtron-images.txt.source](https://raw.githubusercontent.com/devtron-labs/charts/refs/heads/main/charts/devtron-enterprise/devtron-images.txt.source) on the VM which has public internet access as well as access to your private registry.
+1. Download [clone-images.sh](https://gist.githubusercontent.com/akshatsinha007/67b87fbaa3fc41f2400afcc990a22fff/raw/b34314987996f1687ec1af26483720b0397cc617/clone-images.sh) and [devtron-images.txt.source](https://raw.githubusercontent.com/devtron-labs/charts/refs/heads/main/charts/devtron-enterprise/devtron-images.txt.source) on the VM which has public internet access as well as access to your private registry.
 You can use the following commands:
 ```bash
-wget https://gist.githubusercontent.com/akshatsinha007/67b87fbaa3fc41f2400afcc990a22fff/raw/23d86c237d1d055eccfd8b78e455283b79f5b8c3/clone-images.sh
+wget https://gist.githubusercontent.com/akshatsinha007/67b87fbaa3fc41f2400afcc990a22fff/raw/b34314987996f1687ec1af26483720b0397cc617/clone-images.sh
 wget https://raw.githubusercontent.com/devtron-labs/charts/refs/heads/main/charts/devtron-enterprise/devtron-images.txt.source
 ```
 > You can also push all the images mentioned in [devtron-images.txt.source](https://raw.githubusercontent.com/devtron-labs/charts/refs/heads/main/charts/devtron-enterprise/devtron-images.txt.source) manually to your private registry if you wish to and skip to step 6. 

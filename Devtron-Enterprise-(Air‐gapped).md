@@ -37,6 +37,8 @@ Before starting, ensure you have created an image pull secret for your registry 
 1. Create the namespace (if not already created)
     ```bash
     kubectl create ns devtroncd
+    kubectl create ns devtron-cd
+    kubectl create ns devtron-ci
     ```
 
 2. Create the Docker registry secret

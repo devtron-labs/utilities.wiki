@@ -34,14 +34,14 @@ Once all Devtron images are successfully pushed to your Container Registry, veri
 
 Before starting, ensure you have created an image pull secret for your registry if authentication is required.
 
-1. Create the namespace (if not already created)
+1. Create the namespace (create the devtron-cd and the devtron-ci namespace only if installing Devtron with CI/CD)
     ```bash
     kubectl create ns devtroncd
     kubectl create ns devtron-cd
     kubectl create ns devtron-ci
     ```
 
-2. Create the Docker registry secret
+2. Create the Docker registry secret in devtroncd namespace
     ```bash
     kubectl create secret docker-registry devtron-imagepull \
       --namespace devtroncd \
@@ -49,7 +49,7 @@ Before starting, ensure you have created an image pull secret for your registry 
       --docker-username=$TARGET_REGISTRY_USERNAME \
       --docker-password=$TARGET_REGISTRY_TOKEN
     ```
-    If you are installing Devtron with the CI/CD module or using Argo CD, create the secret in the following namespaces else, you can skip this step-:
+    If you are installing Devtron with the CI/CD module or using Argo CD, create the secret in the following namespaces else, you can skip these step-:
     ```bash
     kubectl create secret docker-registry devtron-imagepull \
       --namespace devtron-cd \
@@ -58,11 +58,6 @@ Before starting, ensure you have created an image pull secret for your registry 
       --docker-password=$TARGET_REGISTRY_TOKEN
     kubectl create secret docker-registry devtron-imagepull \
       --namespace devtron-ci \
-      --docker-server=$TARGET_REGISTRY \
-      --docker-username=$TARGET_REGISTRY_USERNAME \
-      --docker-password=$TARGET_REGISTRY_TOKEN
-    kubectl create secret docker-registry devtron-imagepull \
-      --namespace argo \
       --docker-server=$TARGET_REGISTRY \
       --docker-username=$TARGET_REGISTRY_USERNAME \
       --docker-password=$TARGET_REGISTRY_TOKEN

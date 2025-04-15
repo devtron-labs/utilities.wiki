@@ -13,6 +13,9 @@ Devtron requires a functional Kubernetes cluster to operate. Here's a breakdown 
 * **STORAGE CLASS:** A Storage Class defines how persistent volumes (storage for your applications) are provisioned in your cluster. You'll need a storage class configured based on your preferred storage solution (e.g., local storage, cloud storage).
 > NOTE: If no [default StorageClass](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/#changing-the-default-storageclass) is configured in the cluster, please ensure that a specific StorageClass is provided during Devtron installation using the --set flag, as shown [here](https://docs.devtron.ai/configurations-overview/installation-configuration#setting-a-default-storageclass).
 
+Additional References for Cluster provisioning:
+1. AWS EKS
+1. GCP
 
 
 ### Blob Storage 
